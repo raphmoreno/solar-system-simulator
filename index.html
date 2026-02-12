@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solarapha - Personal Galaxy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <header>
+        <h1 class="glitch" data-text="SOLARAPHA">SOLARAPHA</h1>
+        <p class="tagline">My Personal Galaxy</p>
+    </header>
+
+    <div class="controls">
+        <button id="addBodyBtn" class="neon-button">
+            <span>+ ADD BODY</span>
+        </button>
+        <button id="togglePauseBtn" class="neon-button">
+            <span id="pauseText">⏸ PAUSE</span>
+        </button>
+        <button id="resetViewBtn" class="neon-button">
+            <span>🎯 CENTER</span>
+        </button>
+    </div>
+
+    <div id="solarSystem"></div>
+
+    <div id="hoverInfo" class="hover-info"></div>
+
+    <div class="camera-controls">
+        <div class="control-hint">
+            <span>🖱️ Left-drag: Orbit</span>
+            <span>🖱️ Right-drag: Pan</span>
+            <span>🖱️ Scroll: Zoom</span>
+            <span>⌨️ Space: Pause</span>
+        </div>
+    </div>
+
+    <!-- Add Body Modal -->
+    <div id="bodyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Spawn New Body</h2>
+
+            <form id="bodyForm">
+                <div class="form-group">
+                    <label for="bodyType">Body Type</label>
+                    <select id="bodyType">
+                        <option value="rocky">Rocky World</option>
+                        <option value="superearth">Super Earth</option>
+                        <option value="ice">Ice Giant</option>
+                        <option value="gas">Gas Giant</option>
+                        <option value="star">Star</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bodyName">Name</label>
+                    <input type="text" id="bodyName" required placeholder="Enter body name">
+                </div>
+
+                <div class="form-group">
+                    <label for="bodyScale">Scale</label>
+                    <input type="range" id="bodyScale" min="0.5" max="3" step="0.1" value="1">
+                    <div class="scale-value"><span id="scaleValue">1.0</span>x</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orbitType">Orbit Type</label>
+                        <select id="orbitType">
+                            <option value="circular">Circular</option>
+                            <option value="elliptical" selected>Elliptical</option>
+                            <option value="eccentric">Eccentric</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orbitDistance">Orbit Distance</label>
+                        <select id="orbitDistance">
+                            <option value="close">Close</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="far">Far</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bodyColor">Color Override (optional)</label>
+                    <div class="color-picker">
+                        <div class="color-option auto selected" data-color="auto" style="background: linear-gradient(45deg, #666 25%, transparent 25%, transparent 75%, #666 75%, #666), linear-gradient(45deg, #666 25%, #999 25%, #999 75%, #666 75%, #666); background-size: 10px 10px; background-position: 0 0, 5px 5px;">AUTO</div>
+                        <div class="color-option" data-color="#8b4513" style="background: #8b4513"></div>
+                        <div class="color-option" data-color="#00f0ff" style="background: #00f0ff"></div>
+                        <div class="color-option" data-color="#ff00ff" style="background: #ff00ff"></div>
+                        <div class="color-option" data-color="#00ff88" style="background: #00ff88"></div>
+                        <div class="color-option" data-color="#ff0088" style="background: #ff0088"></div>
+                        <div class="color-option" data-color="#ffff00" style="background: #ffff00"></div>
+                        <div class="color-option" data-color="#8800ff" style="background: #8800ff"></div>
+                    </div>
+                    <input type="hidden" id="bodyColor" value="auto">
+                </div>
+
+                <button type="submit" class="neon-button submit-btn">
+                    <span>SPAWN BODY</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Body Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content detail-view">
+            <span class="close detail-close">&times;</span>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- Add Moon Modal -->
+    <div id="moonModal" class="modal">
+        <div class="modal-content">
+            <span class="close moon-close">&times;</span>
+            <h2>Add Moon</h2>
+
+            <form id="moonForm">
+                <div class="form-group">
+                    <label for="moonName">Moon Name</label>
+                    <input type="text" id="moonName" required placeholder="Enter moon name">
+                </div>
+
+                <div class="form-group">
+                    <label for="moonScale">Scale</label>
+                    <input type="range" id="moonScale" min="0.1" max="0.8" step="0.05" value="0.3">
+                    <div class="scale-value"><span id="moonScaleValue">0.3</span>x</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="moonColor">Color (optional)</label>
+                    <div class="color-picker">
+                        <div class="color-option auto selected" data-color="auto" style="background: linear-gradient(45deg, #666 25%, transparent 25%, transparent 75%, #666 75%, #666), linear-gradient(45deg, #666 25%, #999 25%, #999 75%, #666 75%, #666); background-size: 10px 10px; background-position: 0 0, 5px 5px;">AUTO</div>
+                        <div class="color-option" data-color="#999999" style="background: #999999"></div>
+                        <div class="color-option" data-color="#cccccc" style="background: #cccccc"></div>
+                        <div class="color-option" data-color="#8b4513" style="background: #8b4513"></div>
+                        <div class="color-option" data-color="#00f0ff" style="background: #00f0ff"></div>
+                        <div class="color-option" data-color="#ff0088" style="background: #ff0088"></div>
+                    </div>
+                    <input type="hidden" id="moonColor" value="auto">
+                </div>
+
+                <button type="submit" class="neon-button submit-btn">
+                    <span>ADD MOON</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="stats">
+            <span id="bodyCount">0 Bodies</span>
+            <span class="separator">|</span>
+            <span id="systemAge">System Age: 0d</span>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
